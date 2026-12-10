@@ -1,0 +1,21 @@
+# React
+Frontend/**/node_modules/
+Frontend/**/dist/
+Frontend/**/build/
+
+# Spring Boot
+expensetracker/target/
+
+# IDE
+**/.settings/
+**/.classpath
+**/.project
+.idea/
+.vscode/
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
