@@ -1,586 +1,469 @@
-\# 💰** Personal Expense Tracker**
+💰 VORTEX – Personal Expense Tracker
 
+Full Stack Expense Management Application | Spring Boot • React.js • MySQL
 
+📌 Project Overview
 
-\### Full Stack Application using Spring Boot + React.js + MySQL
+VORTEX is a full-stack Personal Expense Tracker application developed using Spring Boot, React.js, and MySQL.
 
+It helps users efficiently manage their daily expenses by providing functionalities to create, view, update, delete, and categorize expense records.
 
+The application features an interactive dashboard that provides insights into spending patterns, payment methods, expense categories, and merchant details.
 
-\## 📌 Project Overview
+The backend is built using Spring Boot, Spring Data JPA, Hibernate, and RESTful APIs, while the frontend uses React.js, JavaScript, HTML, and CSS. Axios is used for communication between the frontend and backend.
 
+✨ Key Features
 
+Expense Management: Add, view, update, and delete expenses.
 
-The \*\*Personal Expense Tracker\*\* is a full-stack web application developed using Spring Boot, React.js, and MySQL.
+Expense Tracking: Maintain detailed records of daily transactions.
 
+Category Filtering: Retrieve expenses based on categories.
 
+Payment Tracking: Track expenses through different payment modes.
 
-The application helps users manage their daily expenses efficiently by providing features to add, view, update, delete, and categorize expenses.
+Merchant Details: Store merchant names and transaction locations.
 
+Interactive Dashboard: View total expenses and spending statistics.
 
+Spending Analysis: Analyze daily spending trends and category-wise expenses.
 
-The backend is developed using Spring Boot, Spring Data JPA, Hibernate, and RESTful APIs. The frontend is developed using React.js, JavaScript, HTML, and CSS to provide an interactive user interface.
+Payment Analytics: Visualize spending distribution across payment methods.
 
+REST API Integration: Connect the React frontend with the Spring Boot backend.
 
+🛠️ Technologies Used
 
-The React frontend communicates with the Spring Boot backend through HTTP requests using Axios.
+Category
 
+Technologies
 
+Programming Language
 
-\## 🚀 Technologies Used
+Java, JavaScript
 
+Backend
 
+Spring Boot, Spring Web
 
-\### Backend
+ORM
 
-\- Java
+Spring Data JPA, Hibernate
 
-\- Spring Boot
+Frontend
 
-\- Spring Web
+React.js, HTML5, CSS3
 
-\- Spring Data JPA
+API Communication
 
-\- Hibernate
+Axios, REST APIs
 
-\- RESTful APIs
+Database
 
-\- Maven
+MySQL
 
+Build Tool
 
+Maven
 
-\### Frontend
+Frontend Build Tool
 
-\- React.js
+Vite
 
-\- JavaScript
+IDE
 
-\- HTML5
+Eclipse, Visual Studio Code
 
-\- CSS3
+Database Tool
 
-\- Axios
+MySQL Workbench
 
-\- Vite
+API Testing
 
+Postman
 
+Version Control
 
-\### Database
+Git, GitHub
 
-\- MySQL
+📋 Expense Entity Properties
 
+The application maintains the following expense information:
 
+Property
 
-\### Development Tools
+Data Type
 
-\- Eclipse IDE
+Description
 
-\- Visual Studio Code
+expenseId
 
-\- MySQL Workbench
+Long
 
-\- Postman
+Unique expense identifier
 
-\- Git \& GitHub
+title
 
+String
 
+Expense title
 
-\## ✨ Key Features
+description
 
+String
 
+Expense description
 
-\- Add new expenses with detailed information.
+amount
 
-\- View all recorded expenses.
+BigDecimal
 
-\- Retrieve individual expenses using Expense ID.
+Expense amount
 
-\- Update existing expense details.
+category
 
-\- Delete expenses.
+String
 
-\- Search expenses based on categories.
+Expense category
 
-\- Maintain expense descriptions.
+paymentMode
 
-\- Track expenses based on payment modes.
+String
 
-\- Store merchant and location details.
+Payment method
 
-\- Maintain expense dates and amounts.
+expenseDate
 
-\- Interactive frontend for expense management.
+LocalDate
 
+Date of expense
 
+merchantName
 
-\## 📋 Expense Properties
+String
 
+Merchant or shop name
 
+location
 
-| Property | Data Type | Description |
+String
 
-|---|---|---|
+Transaction location
 
-| expenseId | Long | Unique Expense ID |
+🔗 REST API Documentation
 
-| title | String | Expense Title |
+Base URL:
 
-| description | String | Expense Description |
+http://localhost:9999/expense
 
-| amount | BigDecimal | Expense Amount |
+HTTP Method
 
-| category | String | Expense Category |
+Endpoint
 
-| paymentMode | String | Payment Method |
+Description
 
-| expenseDate | LocalDate | Expense Date |
+POST
 
-| merchantName | String | Merchant Name |
+/create
 
-| location | String | Expense Location |
+Create a new expense
 
+GET
 
+/getExpenses
 
-\## 🔗 REST API Endpoints
+Retrieve all expenses
 
+GET
 
+/getExpense/{expenseId}
 
-\*\*Base URL:\*\* `http://localhost:9999/expense`
+Retrieve expense by ID
 
+GET
 
+/getExpense/cat/{category}
 
-| HTTP Method | Endpoint | Description |
+Retrieve expenses by category
 
-|---|---|---|
+PUT
 
-| POST | `/create` | Create New Expense |
+/update/{expenseId}
 
-| GET | `/getExpenses` | Get All Expenses |
+Update an existing expense
 
-| GET | `/getExpense/{expenseId}` | Get Expense By ID |
+DELETE
 
-| GET | `/getExpense/cat/{category}` | Get Expenses By Category |
+/del/{expenseId}
 
-| PUT | `/update/{expenseId}` | Update Expense |
+Delete an expense
 
-| DELETE | `/del/{expenseId}` | Delete Expense |
+GET
 
-| GET | `/hello` | Test API |
+/hello
 
+Test API connectivity
 
+Sample JSON Request
 
-\## 📦 Sample JSON Request
-
-
-
-\*\*POST – `/expense/create`\*\*
-
-
-
-```json
+POST – /expense/create
 
 {
-
-&#x20; "title": "Grocery Shopping",
-
-&#x20; "description": "Monthly grocery purchase",
-
-&#x20; "amount": 2500.00,
-
-&#x20; "category": "Food",
-
-&#x20; "paymentMode": "UPI",
-
-&#x20; "expenseDate": "2026-12-05",
-
-&#x20; "merchantName": "DMart",
-
-&#x20; "location": "Hyderabad"
-
+  "title": "Grocery Shopping",
+  "description": "Monthly grocery purchase",
+  "amount": 2500.00,
+  "category": "Food",
+  "paymentMode": "UPI",
+  "expenseDate": "2026-12-05",
+  "merchantName": "DMart",
+  "location": "Hyderabad"
 }
 
-```
+🏗️ Application Architecture
 
+The application follows a layered architecture to maintain separation of concerns, code reusability, and maintainability.
 
+          React.js Frontend
+                 |
+                 |
+          Axios HTTP Requests
+                 |
+                 |
+       Spring Boot REST Controller
+                 |
+                 |
+            Service Layer
+                 |
+                 |
+          Repository Layer
+                 |
+                 |
+           Spring Data JPA
+                 |
+                 |
+             Hibernate
+                 |
+                 |
+           MySQL Database
 
-\## 🏗️ Application Architecture
+Layer Responsibilities
 
+Layer
 
+Responsibility
 
-The application follows a layered architecture.
+Controller
 
+Handles HTTP requests and API responses
 
+Service
 
-```text
+Implements business logic
 
-&#x20;         React.js Frontend
+Repository
 
-&#x20;                |
+Performs database operations
 
-&#x20;                |
+Model
 
-&#x20;         HTTP Requests
+Defines expense entity and database mapping
 
-&#x20;             (Axios)
+Database
 
-&#x20;                |
+Stores expense records
 
-&#x20;                |
+📁 Project Structure
 
-&#x20;      Spring Boot REST Controller
-
-&#x20;                |
-
-&#x20;                |
-
-&#x20;           Service Layer
-
-&#x20;                |
-
-&#x20;                |
-
-&#x20;         Repository Layer
-
-&#x20;                |
-
-&#x20;                |
-
-&#x20;         Hibernate / JPA
-
-&#x20;                |
-
-&#x20;                |
-
-&#x20;          MySQL Database
-
-```
-
-
-
-\## 📁 Project Structure
-
-
-
-```text
-
-Expense\_Tracker/
-
+Expense_Tracker/
 │
-
 ├── Frontend/
-
 │   └── expensetracker-ui/
-
 │       ├── src/
-
 │       │   ├── api/
-
 │       │   │   └── expenseApi.js
-
+│       │   │
 │       │   ├── components/
-
 │       │   │   ├── CashflowChart.jsx
-
 │       │   │   ├── CategoryDonut.jsx
-
 │       │   │   ├── CategoryIcon.jsx
-
 │       │   │   ├── ExpenseInspector.jsx
-
 │       │   │   ├── ExpenseModal.jsx
-
 │       │   │   ├── HeroTelemetryCard.jsx
-
 │       │   │   └── PaymentAndMerchants.jsx
-
+│       │   │
 │       │   ├── styles/
-
 │       │   │   └── theme.css
-
+│       │   │
 │       │   ├── utils/
-
 │       │   │   └── formatters.js
-
+│       │   │
 │       │   ├── App.jsx
-
 │       │   └── main.jsx
-
+│       │
 │       ├── index.html
-
 │       ├── package.json
-
 │       └── vite.config.js
-
 │
-
 ├── expensetracker/
-
 │   ├── src/
-
 │   │   ├── main/
-
 │   │   │   ├── java/
-
 │   │   │   │   └── com/chandu/expensetracker/
-
 │   │   │   │       ├── config/
-
 │   │   │   │       ├── controller/
-
 │   │   │   │       ├── model/
-
 │   │   │   │       ├── repo/
-
 │   │   │   │       ├── service/
-
 │   │   │   │       └── ExpensetrackerApplication.java
-
+│   │   │   │
 │   │   │   └── resources/
-
 │   │   │       └── application.properties
-
+│   │   │
 │   │   └── test/
-
+│   │
 │   └── pom.xml
-
 │
-
 ├── .gitignore
-
 └── README.md
 
-```
+⚙️ Installation and Setup
 
+Prerequisites
 
+Make sure the following tools are installed:
 
-\## ⚙️ Backend Setup Instructions
+Java JDK
 
+Maven
 
+Node.js and npm
 
-\### Step 1: Clone the repository
+MySQL Server
 
+Eclipse IDE
 
+Visual Studio Code
 
-```bash
+1. Clone the Repository
 
-git clone https://github.com/Chandu2226/Expense\_Tracker.git
+git clone https://github.com/Chandu2226/Expense_Tracker.git
 
-```
+2. Configure the Backend
 
+Open Eclipse IDE and import the expensetracker folder as an existing Maven project.
 
+3. Configure MySQL
 
-\### Step 2: Open the backend project
+Open:
 
+expensetracker/src/main/resources/application.properties
 
+Configure your MySQL database name, username, and password.
 
-Open Eclipse IDE and import the `expensetracker` folder as an existing Maven project.
+4. Run the Backend
 
+Run ExpensetrackerApplication.java as a Spring Boot application.
 
+Backend URL:
 
-\### Step 3: Configure MySQL
+http://localhost:9999
 
+5. Configure the Frontend
 
-
-Update the database configuration in:
-
-
-
-`expensetracker/src/main/resources/application.properties`
-
-
-
-Configure your database name, username, and password.
-
-
-
-\### Step 4: Run the Spring Boot application
-
-
-
-Run `ExpensetrackerApplication.java` as a Spring Boot application.
-
-
-
-\*\*Backend URL:\*\*
-
-
-
-`http://localhost:9999`
-
-
-
-\## ⚛️ Frontend Setup Instructions
-
-
-
-\### Step 1: Navigate to the frontend directory
-
-
-
-```bash
+Navigate to the frontend directory:
 
 cd Frontend/expensetracker-ui
 
-```
-
-
-
-\### Step 2: Install dependencies
-
-
-
-```bash
+Install dependencies:
 
 npm install
 
-```
-
-
-
-\### Step 3: Start the React application
-
-
-
-This project uses Vite, so run:
-
-
-
-```bash
+6. Start the React Application
 
 npm run dev
 
-```
+Frontend URL:
 
+http://localhost:5173
 
+Note: Configure the Axios API base URL to point to the Spring Boot backend running on port 9999. Ensure that backend CORS configuration allows requests from the frontend origin.
 
-\*\*Frontend URL:\*\*
+🧪 API Testing
 
+The REST APIs can be tested using Postman.
 
+The following operations can be verified:
 
-`http://localhost:5173`
+Create a new expense.
 
+Retrieve all expenses.
 
+Retrieve an expense using its ID.
 
-Configure the Axios API base URL to communicate with the Spring Boot backend running on port `9999`.
+Filter expenses by category.
 
+Update existing expense details.
 
+Delete an expense.
 
-Ensure that CORS is configured on the backend for the frontend origin.
+Test backend connectivity.
 
-
-
-\## 🧪 API Testing
-
-
-
-Use Postman to test the backend REST APIs.
-
-
-
-Test the following operations:
-
-
-
-\- Create Expense
-
-\- Retrieve All Expenses
-
-\- Retrieve Expense By ID
-
-\- Retrieve Expenses By Category
-
-\- Update Expense
-
-\- Delete Expense
-
-
-
-\## 🎯 Learning Outcomes
-
-
+🎯 Learning Outcomes
 
 Through this project, I gained practical experience in:
 
+Developing RESTful APIs using Spring Boot.
 
+Implementing layered application architecture.
 
-\- Spring Boot REST API development.
+Understanding Dependency Injection.
 
-\- Layered application architecture.
+Working with Spring Data JPA and Hibernate.
 
-\- Dependency Injection.
+Performing CRUD operations.
 
-\- Spring Data JPA and Hibernate.
+Integrating MySQL with Spring Boot.
 
-\- CRUD operations.
+Building frontend components using React.js.
 
-\- MySQL database integration.
+Integrating frontend and backend using Axios.
 
-\- React.js frontend development.
+Understanding HTTP methods and status codes.
 
-\- Axios API communication.
+Testing REST APIs using Postman.
 
-\- HTTP methods and status codes.
+Managing source code using Git and GitHub.
 
-\- Full Stack Application Development.
+🔮 Future Enhancements
 
-\- Git and GitHub version control.
+User Registration and Login.
 
+JWT-based Authentication and Authorization using Spring Security.
 
+Monthly and Yearly Expense Reports.
 
-\## 🔮 Future Enhancements
+Advanced Category-wise Expense Analysis.
 
+Pagination and Sorting.
 
+Date Range-based Expense Filtering.
 
-\- User Registration and Login.
+Budget Management.
 
-\- Spring Security with JWT Authentication.
+Export Expense Reports to PDF and Excel.
 
-\- Monthly and Yearly Expense Reports.
+👨‍💻 Author
 
-\- Category-wise Expense Analysis.
-
-\- Dashboard with Interactive Charts.
-
-\- Pagination and Sorting.
-
-\- Search by Date Range.
-
-\- Budget Management.
-
-\- Export Expense Reports to PDF and Excel.
-
-
-
-\## 👨‍💻 Author
-
-
-
-\*\*Chandra Sekhar Koppoju\*\*
-
-
+Chandra Sekhar Koppoju
 
 Java Full Stack Developer
 
+Technical Skills: Java | Spring Boot | React.js | MySQL | REST APIs
 
+GitHub: Chandu2226
 
-Java | Spring Boot | React.js | MySQL | REST APIs
+Project Repository: Expense_Tracker
 
+⭐ If you find this project useful, consider giving the repository a star!
 
-
-GitHub: \[Chandu2226](https://github.com/Chandu2226)
-
-
-
-\*\*Project Repository:\*\* \[Expense\_Tracker](https://github.com/Chandu2226/Expense\_Tracker)
-
-
-
-\---
-
-
-
-⭐ If you find this project useful, don't forget to star the repository!
-
-
-
-\*\*Happy Coding! 🚀\*\*
-
+Happy Coding! 🚀
